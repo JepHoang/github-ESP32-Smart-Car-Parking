@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HỆ THỐNG GIÁM SÁT BÃI ĐỖ XE THÔNG MINH</title>
+  <style>
+    /* =========================================================
+       RESET & BASE
+    ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Courier New', Courier, monospace;
+      background: #f7f7f7;
+      color: #111;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* =========================================================
+       LAYOUT
+    ========================================================= */
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #111;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .site-title {
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .conn-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* Chấm trạng thái kết nối */
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #bbb;
+      flex-shrink: 0;
+    }
+    .dot.ok  { background: #22c55e; }
+    .dot.err { background: #ef4444; }
+
+    /* =========================================================
+       CẢNH BÁO CHÁY — Banner đỏ toàn chiều rộng
+    ========================================================= */
+    #alarm {
+      display: none;
+      background: #ef4444;
+      color: #fff;
+      text-align: center;
+      padding: 11px;
+      font-weight: bold;
+      font-size: 13px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+    #alarm.show { display: block; }
+
+    /* =========================================================
+       SECTION HEADINGS
+    ========================================================= */
+    h2 {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #888;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+    }
+
+    section { margin-bottom: 28px; }
+
+    /* =========================================================
+       TỔNG QUAN — 4 ô số liệu
+    ========================================================= */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 500px) {
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi {
+      border: 1px solid #ddd;
+      background: #fff;
+      padding: 14px 8px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 30px;
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .kpi-lbl {
+      font-size: 10px;
+      color: #888;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Màu số theo trạng thái */
+    .green  { color: #16a34a; }
+    .red    { color: #ef4444; }
+    .orange { color: #d97706; }
+    .gray   { color: #6b7280; }
+
+    /* =========================================================
+       TRẠNG THÁI CỔNG
+    ========================================================= */
+    .gate-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .gate-box {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 14px;
+    }
+
+    .gate-lbl {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .gate-state {
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Màu state */
+    .s0 { color: #9ca3af; }   /* IDLE */
+    .s1 { color: #d97706; }   /* WAIT CARD */
+    .s2 { color: #16a34a; }   /* OPEN */
+
+    /* =========================================================
+       SƠ ĐỒ 8 CHỖ ĐỖ
+    ========================================================= */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 400px) {
+      .slot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .slot {
+      border: 1px solid #ddd;
+      background: #fff;
+      padding: 16px 4px;
+      text-align: center;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+
+    .slot.free {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    .slot.occ {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+
+    .slot-num {
+      display: block;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    /* Chú thích màu */
+    .legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #666;
+    }
+
+    .legend-sq {
+      width: 12px;
+      height: 12px;
+      border: 1px solid;
+      flex-shrink: 0;
+    }
+
+    .legend-sq.free { background: #f0fdf4; border-color: #86efac; }
+    .legend-sq.occ  { background: #fef2f2; border-color: #fca5a5; }
+
+    /* =========================================================
+       CẢM BIẾN AN TOÀN — Thanh tiến trình + Badge 3 mức
+    ========================================================= */
+    .sensor-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .sensor-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      border: 1px solid #ddd;
+      background: #fff;
+    }
+
+    .sensor-badge.ok     { border-color: #86efac; color: #15803d; background: #f0fdf4; }
+    .sensor-badge.warn   { border-color: #fcd34d; color: #92400e; background: #fffbeb; }
+    .sensor-badge.danger { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+
+    .bar-wrap { margin-top: 4px; }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 7px;
+      background: #e5e7eb;
+      border: 1px solid #ddd;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #22c55e;
+      transition: width 0.5s, background 0.5s;
+    }
+
+    .bar-fill.warn   { background: #f59e0b; }
+    .bar-fill.danger { background: #ef4444; }
+
+    /* =========================================================
+       BẢNG GIAO DỊCH
+    ========================================================= */
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      border-bottom: 2px solid #111;
+    }
+
+    th {
+      text-align: left;
+      padding: 6px 10px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #888;
+      font-weight: normal;
+    }
+
+    td {
+      padding: 7px 10px;
+      border-bottom: 1px solid #eee;
+      font-size: 13px;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .td-uid {
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .no-tx {
+      text-align: center;
+      padding: 24px;
+      color: #aaa;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      font-size: 11px;
+      color: #bbb;
+      letter-spacing: 2px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* =========================================================
+       TÌM KIẾM
+    ========================================================= */
+    .search-input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .search-input:focus { outline: none; border-color: #888; }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="site-title">HỆ THỐNG GIÁM SÁT BÃI ĐỖ XE THÔNG MINH</div>
+    <div class="conn-row">
+      <div class="dot" id="cDot"></div>
+      <span id="cTxt">Mat ket noi - thu lai...</span>
+      &nbsp;|&nbsp;
+      <span id="ipTxt"></span>
+    </div>
+  </header>
+
+  <div id="alarm">🔥 CẢNH BÁO CHÁY NỔ — THOÁT HIỂM NGAY — CẢ HAI CỔNG ĐÃ MỞ 🔥</div>
+
+  <section>
+    <h2>TRẠNG THÁI TỔNG QUAN</h2>
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-val green" id="kFree">—</div>
+        <div class="kpi-lbl">VỊ TRÍ TRỐNG</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val gray" id="kUsed">—</div>
+        <div class="kpi-lbl">VỊ TRÍ ĐANG SỬ DỤNG</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val green" id="kSmoke" style="font-size:22px">—</div>
+        <div class="kpi-lbl">GIÁM SÁT NỒNG ĐỘ KHÓI<br>& GAS</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val green" id="kFlame" style="font-size:22px">—</div>
+        <div class="kpi-lbl">CẢNH BÁO CHÁY</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>TRẠNG THÁI CỔNG RA/CỔNG VÀO</h2>
+    <div class="gate-row">
+      <div class="gate-box">
+        <div class="gate-lbl">CỔNG VÀO</div>
+        <div class="gate-state s0" id="gIN">Đang chờ xe</div>
+      </div>
+      <div class="gate-box">
+        <div class="gate-lbl">CỔNG RA</div>
+        <div class="gate-state s0" id="gOUT">Đang chờ xe</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>TRẠNG THÁI 8 VỊ TRÍ ĐỖ</h2>
+    <div class="slot-grid" id="slotGrid"></div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-sq free"></div> Còn trống</div>
+      <div class="legend-item"><div class="legend-sq occ"></div> Đã có xe</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>CẢM BIẾN AN TOÀN</h2>
+    <div class="sensor-row">
+      <div class="sensor-badge ok" id="badgeFlame">Cảm biến lửa: An toàn</div>
+      <div class="sensor-badge ok" id="badgeSmoke">Cảm biến khói: An toàn</div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-meta">
+        <span>Nồng độ khói/gas</span>
+        <span id="barLbl">0-100 %</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="barFill" style="width:0%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>LỊCH SỬ PHƯƠNG TIỆN &nbsp;<span id="txCount" style="font-weight:normal;color:#bbb">(0)</span></h2>
+    <input type="text" id="searchInput" class="search-input"
+           onkeyup="searchTable()"
+           placeholder="🔍 Nhập mã thẻ để tìm kiếm (VD: BE78)...">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>MÃ THẺ (UID)</th>
+            <th>THỜI LƯỢNG ĐỖ</th>
+            <th>PHÍ GỬI XE (VNĐ)</th>
+          </tr>
+        </thead>
+        <tbody id="txBody">
+          <tr><td colspan="4" class="no-tx">Chưa ghi nhận phương tiện</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <span>ESP32 Smart Parking v5.1</span>
+    <span>WebSocket / <span id="fIP">—</span></span>
+  </footer>
+
+</div><script>
+  // ----------------------------------------------------------------
+  //  HÀM TIỆN ÍCH
+  // ----------------------------------------------------------------
+  const $ = id => document.getElementById(id);
+
+  // Label và CSS class cho từng state cổng
+  const STATE = [
+    { lbl: 'Đang chờ xe',   cls: 's0' },
+    { lbl: 'Mời quẹt thẻ', cls: 's1' },
+    { lbl: 'Đang mở',       cls: 's2' }
+  ];
+
+  // ----------------------------------------------------------------
+  //  KHỞI TẠO LƯỚI 8 CHỖ ĐỖ (1 lần duy nhất)
+  // ----------------------------------------------------------------
+  (function buildGrid() {
+    const g = $('slotGrid');
+    for (let i = 0; i < 8; i++) {
+      const d = document.createElement('div');
+      d.className = 'slot free';
+      d.id = 'sl' + i;
+      // [FIX] Chỉ in ra thẻ chứa số bãi đỗ, bỏ thẻ chữ
+      d.innerHTML = `<span class="slot-num">${i + 1}</span>`;
+      g.appendChild(d);
+    }
+  })();
+
+  // ----------------------------------------------------------------
+  //  CẬP NHẬT TOÀN BỘ UI TỪ JSON
+  // ----------------------------------------------------------------
+  function render(d) {
+    const used = d.t - d.f;
+
+    // Map ADC (0-4095) → phần trăm (0-100%)
+    const smokePct = Math.min(100, Math.round(d.smoke / 40.95));
+
+    // --- KPI: Chỗ trống & Đang đỗ ---
+    $('kFree').textContent = d.f;
+    $('kUsed').textContent = used;
+    $('kFree').className   = 'kpi-val ' + (d.f === 0 ? 'red' : 'green');
+
+    // --- KPI: Khói (%) — 3 mức text [FIX] ---
+    if (smokePct > 60) {
+      $('kSmoke').textContent = 'NGUY HIỂM';
+      $('kSmoke').className = 'kpi-val red';
+    } else if (smokePct >= 30) {
+      $('kSmoke').textContent = 'CẢNH BÁO';
+      $('kSmoke').className = 'kpi-val orange';
+    } else {
+      $('kSmoke').textContent = 'OK';
+      $('kSmoke').className = 'kpi-val green';
+    }
+
+    // --- KPI: Lửa — chỉ 2 trạng thái [FIX text] ---
+    const fEl = $('kFlame');
+    if (d.flame) {
+      fEl.textContent = 'PHÁT HIỆN LỬA';
+      fEl.className   = 'kpi-val red';
+    } else {
+      fEl.textContent = 'OK';
+      fEl.className   = 'kpi-val green';
+    }
+
+    // --- FIRE ALARM banner ---
+    $('alarm').classList.toggle('show', !!d.fire);
+
+    // --- Trạng thái cổng ---
+    setGate('gIN',  d.stIN);
+    setGate('gOUT', d.stOUT);
+
+    // --- Sơ đồ slot [FIX] ---
+    if (d.slots) {
+      d.slots.forEach((occ, i) => {
+        const el = $('sl' + i);
+        el.className = 'slot ' + (occ ? 'occ' : 'free');
+      });
+    }
+
+    // --- Badge lửa ---
+    setBadge('badgeFlame', d.flame, 'Cảm biến lửa: Phát hiện!', 'Cảm biến lửa: An toàn');
+
+    // --- Badge khói — 3 mức ---
+    setSmokeLevel(smokePct);
+
+    // --- Thanh tiến trình khói ---
+    const fill = $('barFill');
+    fill.style.width = smokePct + '%';
+    if (smokePct > 70)      fill.className = 'bar-fill danger';
+    else if (smokePct >= 40) fill.className = 'bar-fill warn';
+    else                    fill.className = 'bar-fill';
+
+    // Nhãn thanh: hiển thị % thay vì số ADC thô
+    $('barLbl').textContent = smokePct + ' %';
+
+    // --- Giao dịch ---
+    renderTx(d.tx);
+  }
+
+  function setGate(id, state) {
+    const el = $(id);
+    const s  = STATE[state] || STATE[0];
+    el.textContent = s.lbl;
+    el.className   = 'gate-state ' + s.cls;
+  }
+
+  function setBadge(id, isDanger, dangerTxt, okTxt) {
+    const el = $(id);
+    el.textContent = isDanger ? dangerTxt : okTxt;
+    el.className   = 'sensor-badge ' + (isDanger ? 'danger' : 'ok');
+  }
+
+  function setSmokeLevel(pct) {
+    const el = $('badgeSmoke');
+    if (pct > 70) {
+      el.textContent = 'Cảm biến khói: Nguy hiểm';
+      el.className   = 'sensor-badge danger';
+    } else if (pct >= 40) {
+      el.textContent = 'Cảm biến khói: Cảnh báo';
+      el.className   = 'sensor-badge warn';
+    } else {
+      el.textContent = 'Cảm biến khói: An toàn';
+      el.className   = 'sensor-badge ok';
+    }
+  }
+
+  // ----------------------------------------------------------------
+  //  HÀM LỌC BẢNG (TÌM KIẾM CLIENT-SIDE)
+  // ----------------------------------------------------------------
+  function searchTable() {
+    const filter = $('searchInput').value.toUpperCase();
+    const tr = $('txBody').getElementsByTagName('tr');
+    for (let i = 0; i < tr.length; i++) {
+      const td = tr[i].getElementsByTagName('td')[1]; // Cột UID
+      if (td && !td.classList.contains('no-tx')) {
+        const txtValue = td.textContent || td.innerText;
+        tr[i].style.display = txtValue.toUpperCase().indexOf(filter) > -1 ? '' : 'none';
+      }
+    }
+  }
+
+  // ----------------------------------------------------------------
+  //  RENDER BẢNG GIAO DỊCH
+  // ----------------------------------------------------------------
+  function renderTx(txArr) {
+    const tbody = $('txBody');
+    $('txCount').textContent = '(' + (txArr ? txArr.length : 0) + ')';
+
+    if (!txArr || txArr.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="no-tx">Chưa ghi nhận phương tiện</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = txArr.map((t, i) => {
+      const fee    = Number(t.fee).toLocaleString('vi-VN');
+      const minTxt = t.min === 0 ? '—' : t.min + ' phút';
+      const feeTxt = t.fee === 0 ? '—' : fee;
+      return `<tr>
+        <td>${i + 1}</td>
+        <td class="td-uid">${t.uid}</td>
+        <td>${minTxt}</td>
+        <td>${feeTxt}</td>
+      </tr>`;
+    }).join('');
+    searchTable();
+  }
+
+  // ----------------------------------------------------------------
+  //  WEBSOCKET — Kết nối + Tự kết nối lại khi mất
+  // ----------------------------------------------------------------
+  let ws, retryTimer;
+
+  function connect() {
+    ws = new WebSocket('ws://' + location.hostname + '/ws');
+
+    ws.onopen = () => {
+      setConn(true);
+      if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
+    };
+
+    ws.onmessage = e => {
+      try { render(JSON.parse(e.data)); }
+      catch(err) { console.error('Parse error:', err); }
+    };
+
+    ws.onclose = () => {
+      setConn(false);
+      retryTimer = setTimeout(connect, 3000);
+    };
+
+    ws.onerror = () => ws.close();
+  }
+
+  function setConn(ok) {
+    $('cDot').className  = 'dot ' + (ok ? 'ok' : 'err');
+    $('cTxt').textContent = ok ? 'Đã kết nối' : 'Mat ket noi - thu lai...';
+  }
+
+  // ----------------------------------------------------------------
+  //  AJAX FALLBACK — Cứ 6 giây poll 1 lần đề phòng WS lỗi
+  // ----------------------------------------------------------------
+  function ajaxPoll() {
+    if (ws && ws.readyState === WebSocket.OPEN) return;
+    fetch('/api')
+      .then(r => r.json())
+      .then(d => render(d))
+      .catch(() => {});
+  }
+
+  // ----------------------------------------------------------------
+  //  KHỞI ĐỘNG
+  // ----------------------------------------------------------------
+  $('ipTxt').textContent = location.hostname;
+  $('fIP').textContent   = location.hostname;
+  setConn(false);
+  connect();
+  setInterval(ajaxPoll, 6000);
+</script>
+
+</body>
+</html>
