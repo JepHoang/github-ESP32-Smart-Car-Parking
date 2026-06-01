@@ -1,0 +1,19 @@
+Removed Pin From Net: NetName=CB_Lua Pin=*1-5
+Removed Pin From Net: NetName=CB_Chay Pin=*1-6
+Added Pin To Net: NetName=CB_Chay Pin=*1-5
+Added Pin To Net: NetName=CB_Lua Pin=*1-6
+Added Member To Class: ClassName=Schematic Member=Component H15 MQ132
+Added Member To Class: ClassName=Schematic Member=Component H16 KY-302
+Added Member To Class: ClassName=Schematic Member=Component R1 10k
+Added Member To Class: ClassName=Schematic Member=Component R2 10k
+Added Member To Class: ClassName=Schematic Member=Component R3 10k
+Added Member To Class: ClassName=Schematic Member=Component R4 10k
+Added Member To Class: ClassName=Schematic Member=Component R5 1k
+Added Member To Class: ClassName=Schematic Member=Component R6 10k
+Added Member To Class: ClassName=Schematic Member=Component R7 10k
+Added Member To Class: ClassName=Schematic Member=Component R8 1k
+Added Member To Class: ClassName=Schematic Member=Component R9 10k
+Added Member To Class: ClassName=Schematic Member=Component R10 20k
+Added Member To Class: ClassName=Schematic Member=Component R11 20k
+Added Member To Class: ClassName=Schematic Member=Component R12 1k
+Added Room: Name=Schematic

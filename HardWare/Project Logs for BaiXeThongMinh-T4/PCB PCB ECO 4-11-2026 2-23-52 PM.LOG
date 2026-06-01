@@ -1,0 +1,6 @@
+Removed Pin From Net: NetName=RST2 Pin=*1-26
+Removed Pin From Net: NetName=SDA1 Pin=*1-29
+Added Pin To Net: NetName=SDA1 Pin=*1-26
+Added Pin To Net: NetName=RST2 Pin=*1-29
+Added Member To Class: ClassName=Schematic Member=Component H17 LCD 1602
+Added Room: Name=Schematic

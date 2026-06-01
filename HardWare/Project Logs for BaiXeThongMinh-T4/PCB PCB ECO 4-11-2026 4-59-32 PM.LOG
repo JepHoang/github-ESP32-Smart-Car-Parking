@@ -1,0 +1,16 @@
+Change Component Footprint: Designator=RV1 Old Footprint=VAR_B72220S1250K102 New Footprint=MOV14D471K
+Change Component Comment : Designator=RV1 Old Comment=B72220S1250K102 New Comment=MOV-14D471K
+Change component parameters: Designator = "RV1" ("RV1"); Footprint = "VAR_B72220S1250K102"; UniqueID = "\VQGPMFHY" ("\VQGPMFHY")
+Change component parameters (AddParameter): Name = "Availability"; Value = "In Stock"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Check_prices"; Value = "https://www.snapeda.com/parts/MOV-14D471K/Bourns/view-part/?ref=eda"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MF"; Value = "Bourns"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "MP"; Value = "MOV-14D471K"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Package"; Value = "Disc-14 Bourns"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Price"; Value = "None"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Purchase-URL"; Value = "https://pricing.snapeda.com/search/part/MOV-14D471K/?ref=eda"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "SnapEDA_Link"; Value = "https://www.snapeda.com/parts/MOV-14D471K/Bourns/view-part/?ref=snap"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = ""; VariantName = "[No Variations]"
+Added Member To Class: ClassName=Schematic Member=Component C7 22uF
+Added Member To Class: ClassName=Schematic Member=Component C8 104
+Added Member To Class: ClassName=Schematic Member=Component C9 220uF
+Added Room: Name=Schematic

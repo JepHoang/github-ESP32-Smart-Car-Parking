@@ -1,0 +1,25 @@
+Removed Pin From Net: NetName=VDD5V Pin=C1-2
+Removed Pin From Net: NetName=VDD33 Pin=C2-1
+Removed Pin From Net: NetName=VDD33 Pin=C3-1
+Removed Pin From Net: NetName=VDD5V Pin=C5-2
+Removed Pin From Net: NetName=VDD5V Pin=M1-8
+Removed Pin From Net: NetName=VDD5V Pin=M2-8
+Removed Pin From Net: NetName=VDD33 Pin=R1-2
+Removed Pin From Net: NetName=VDD33 Pin=R2-2
+Removed Pin From Net: NetName=VDD33 Pin=R3-2
+Removed Pin From Net: NetName=VDD33 Pin=R4-2
+Removed Pin From Net: NetName=VDD33 Pin=U1-16
+Removed Pin From Net: NetName=VDD33 Pin=U2-16
+Added Pin To Net: NetName=VDD33 Pin=C1-2
+Added Pin To Net: NetName=VDD5V Pin=C2-1
+Added Pin To Net: NetName=VDD5V Pin=C3-1
+Added Pin To Net: NetName=VDD33 Pin=C5-2
+Added Pin To Net: NetName=VDD33 Pin=M1-8
+Added Pin To Net: NetName=VDD33 Pin=M2-8
+Added Pin To Net: NetName=VDD5V Pin=R1-2
+Added Pin To Net: NetName=VDD5V Pin=R2-2
+Added Pin To Net: NetName=VDD5V Pin=R3-2
+Added Pin To Net: NetName=VDD5V Pin=R4-2
+Added Pin To Net: NetName=VDD5V Pin=U1-16
+Added Pin To Net: NetName=VDD5V Pin=U2-16
+Added Room: Name=Schematic

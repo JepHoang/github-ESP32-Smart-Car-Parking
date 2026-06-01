@@ -1,0 +1,158 @@
+Export log for : t.Rep
+AddingPadStyle (Default)
+AddingPadStyle P:EX157Y157D1181
+AddingPadStyle P:SX160Y100D591
+AddingPadStyle P:SX100Y160D591
+AddingPadStyle P:EX59Y59D281
+AddingPadStyle P:EX39Y59D241
+AddingPadStyle P:SX39Y59D241
+AddingPadStyle EF47X55TOP1
+AddingPadStyle EF50X55TOP1
+AddingPadStyle P:EX63Y63D311
+AddingPadStyle P:SX63Y63D311
+AddingPadStyle P:EX79Y79D391
+AddingPadStyle EF71X21TOP1
+AddingPadStyle P:EX59Y59D311
+AddingPadStyle P:SX59Y59D311
+AddingPadStyle P:EX130Y65D431
+AddingPadStyle EF46X55TOP1
+AddingPadStyle EF37X39TOP1
+AddingPadStyle EF33X47TOP1
+AddingPadStyle P:EX60Y60D401
+AddingPadStyle P:SX60Y60D401
+AddingPadStyle P:EX150Y240D951
+AddingPadStyle P:SX150Y240D951
+AddingPadStyle P:EX100Y120D501
+AddingPadStyle P:SX51Y59D311
+AddingPadStyle P:EX51Y59D311
+AddingPadStyle P:SX98Y47D241
+AddingPadStyle P:EX98Y47D241
+Adding ViaStyle (Default)
+Adding ViaStyle V:EX31Y31D161
+Adding ViaStyle V:EX50Y50D281
+Adding TextStyle (Default)
+Adding TextStyle T:H60W10
+Adding TextStyle T:H59W10
+Adding TextStyle T:H79W10
+Adding TextStyle T:H118W10
+Adding PatternDef JACK DC 5.5_1
+Adding PatternDef tu gom_1
+Adding PatternDef tu hoa 4mm_1
+Adding PatternDef tro smd 0805_1
+Adding PatternDef LED-0805-Red_1
+Adding PatternDef XH2.54M-4_1
+Adding PatternDef XH2.54M-4_2
+Adding PatternDef HLK-PM01_1
+Adding PatternDef SOIC127P1032X265-16N_1
+Adding PatternDef SOIC127P1032X265-16N_2
+Adding PatternDef SPEAKER_1
+Adding PatternDef MOV14D471K_1
+Adding PatternDef tro smd 0805_2
+Adding PatternDef tro smd 0805_3
+Adding PatternDef tro smd 0805_4
+Adding PatternDef tro smd 0805_5
+Adding PatternDef tro smd 0805_6
+Adding PatternDef tro smd 0805_7
+Adding PatternDef tro smd 0805_8
+Adding PatternDef tro 0805_1
+Adding PatternDef tro smd 0603_1
+Adding PatternDef tro smd 0603_2
+Adding PatternDef tro smd 0603_3
+Adding PatternDef tro smd 0603_4
+Adding PatternDef SOT-23_1
+Adding PatternDef Module RFID_1
+Adding PatternDef Module RFID_2
+Adding PatternDef LED-0805-Red_2
+Adding PatternDef LED-0805-Red_3
+Adding PatternDef CON 2 KF7.62_1
+Adding PatternDef XH2.54M-4_3
+Adding PatternDef XH2.54M-3_1
+Adding PatternDef XH2.54M-3_2
+Adding PatternDef XH2.54M-3_3
+Adding PatternDef XH2.54M-3_4
+Adding PatternDef XH2.54M-3_5
+Adding PatternDef XH2.54M-3_6
+Adding PatternDef XH2.54M-3_7
+Adding PatternDef XH2.54M-3_8
+Adding PatternDef XH2.54M-3_9
+Adding PatternDef XH2.54M-3_10
+Adding PatternDef XH2.54M-3_11
+Adding PatternDef XH2.54M-3_12
+Adding PatternDef XH2.54M-3_13
+Adding PatternDef Fuse_1
+Adding PatternDef Fuse_2
+Adding PatternDef tu hoa 5mm_1
+Adding PatternDef tu gom_2
+Adding PatternDef tu hoa 6.5mm_1
+Adding PatternDef tu 0805_1
+Adding PatternDef tu 0805_2
+Adding PatternDef tu 0805_3
+Adding PatternDef tu 0805_4
+Adding PatternDef tu 0805_5
+Adding PatternDef tu 0805_6
+Adding PatternDef ESP32 DEVKIT_1
+Adding CompDef JACK DC 5.5_1
+Adding CompDef tu gom_1
+Adding CompDef tu hoa 4mm_1
+Adding CompDef tro smd 0805_1
+Adding CompDef LED-0805-Red_1
+Adding CompDef XH2.54M-4_1
+Adding CompDef XH2.54M-4_2
+Adding CompDef HLK-PM01_1
+Adding CompDef SOIC127P1032X265-16N_1
+Adding CompDef SOIC127P1032X265-16N_2
+Adding CompDef SPEAKER_1
+Adding CompDef MOV14D471K_1
+Adding CompDef tro smd 0805_2
+Adding CompDef tro smd 0805_3
+Adding CompDef tro smd 0805_4
+Adding CompDef tro smd 0805_5
+Adding CompDef tro smd 0805_6
+Adding CompDef tro smd 0805_7
+Adding CompDef tro smd 0805_8
+Adding CompDef tro 0805_1
+Adding CompDef tro smd 0603_1
+Adding CompDef tro smd 0603_2
+Adding CompDef tro smd 0603_3
+Adding CompDef tro smd 0603_4
+Adding CompDef SOT-23_1
+Adding CompDef Module RFID_1
+Adding CompDef Module RFID_2
+Adding CompDef LED-0805-Red_2
+Adding CompDef LED-0805-Red_3
+Adding CompDef CON 2 KF7.62_1
+Adding CompDef XH2.54M-4_3
+Adding CompDef XH2.54M-3_1
+Adding CompDef XH2.54M-3_2
+Adding CompDef XH2.54M-3_3
+Adding CompDef XH2.54M-3_4
+Adding CompDef XH2.54M-3_5
+Adding CompDef XH2.54M-3_6
+Adding CompDef XH2.54M-3_7
+Adding CompDef XH2.54M-3_8
+Adding CompDef XH2.54M-3_9
+Adding CompDef XH2.54M-3_10
+Adding CompDef XH2.54M-3_11
+Adding CompDef XH2.54M-3_12
+Adding CompDef XH2.54M-3_13
+Adding CompDef Fuse_1
+Adding CompDef Fuse_2
+Adding CompDef tu hoa 5mm_1
+Adding CompDef tu gom_2
+Adding CompDef tu hoa 6.5mm_1
+Adding CompDef tu 0805_1
+Adding CompDef tu 0805_2
+Adding CompDef tu 0805_3
+Adding CompDef tu 0805_4
+Adding CompDef tu 0805_5
+Adding CompDef tu 0805_6
+Adding CompDef ESP32 DEVKIT_1
+      Warning: Arcs In Polygon have been converted to Line Segments
+      Warning: Polygon has been imported as unpoured.  It will need to be repoured in PCAD
+      Warning: Polygon has been imported as unpoured.  It will need to be repoured in PCAD
+      Warning: Unexpected Poly Region Object Found On Layer BottomLayer.
+      Warning: Unexpected Poly Region Object Found On Layer BottomLayer.
+      Warning: Unexpected Poly Region Object Found On Layer BottomLayer.
+      Warning: Unexpected Free Text Object Found On Layer BottomOverlay.   This may cause problems in PCAD PCB
+ 
+EndLog

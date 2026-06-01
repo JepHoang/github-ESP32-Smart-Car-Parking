@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=GND Pin=H17-3
+Removed Member From Class: ClassName=Schematic Member=H18
+Change Component Designator: OldDesignator=H18 NewDesignator=H17
+Added Room: Name=Schematic

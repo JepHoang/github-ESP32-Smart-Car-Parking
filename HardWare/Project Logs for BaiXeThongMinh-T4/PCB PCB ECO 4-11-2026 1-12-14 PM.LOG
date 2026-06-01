@@ -1,0 +1,8 @@
+Removed Pin From Net: NetName=VDD5V Pin=H15-1
+Removed Pin From Net: NetName=GND Pin=H15-2
+Added Pin To Net: NetName=GND Pin=H15-3
+Added Pin To Net: NetName=VDD5V Pin=H15-4
+Added Pin To Net: NetName=NetH15_2 Pin=H15-2
+Added Pin To Net: NetName=NetH15_2 Pin=R7-2
+Added Net: Name=NetH15_2
+Added Room: Name=Schematic

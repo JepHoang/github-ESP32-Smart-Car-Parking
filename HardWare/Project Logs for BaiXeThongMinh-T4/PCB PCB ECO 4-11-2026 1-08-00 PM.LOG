@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=Coi Pin=*1-7
+Removed Pin From Net: NetName=LED Pin=*1-8
+Added Pin To Net: NetName=LED Pin=*1-7
+Added Pin To Net: NetName=Coi Pin=*1-8
